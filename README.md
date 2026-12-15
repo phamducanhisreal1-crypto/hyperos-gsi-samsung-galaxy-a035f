@@ -735,7 +735,7 @@ Verified functions include:
 - Reboot persistence
 - Find Device unavailable fallback
 
-- T1.15 unofficial
+- **T****1**.**1******5*******
 - idk
 - improve performance
 - added W111 seting (treble setting)
