@@ -735,6 +735,12 @@ Verified functions include:
 - Reboot persistence
 - Find Device unavailable fallback
 
+- T1.15 unofficial
+- idk
+- improve performance
+- added W111 seting (treble setting)
+- how to start: adb shell am start -n me.phh.treble.app/.TopLevelSettingsActivity
+
 ### Scope
 
 The primary purpose of T1.14.1 is to make Xiaomi Account usable as a
