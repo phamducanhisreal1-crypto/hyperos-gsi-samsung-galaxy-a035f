@@ -121,6 +121,35 @@ Stable W111 setting from treblesetting source
 * Production OTA compatibility
 * Official Samsung / Xiaomi certification
 
+  ## RIL & IMS Compatibility
+
+One of the major remaining compatibility challenges is the mismatch between HyperOS telephony components and the Samsung/Unisoc radio stack.
+
+### Observed Issues
+
+Logs from November 23 show several issues:
+
+- Samsung RIL Daemon v5.0 is detected.
+- Android Telephony encounters `RadioConfigProxy` service lookup failures.
+- HyperOS IMS_RILA cannot obtain the expected Radio HAL proxies.
+- MediaTek-specific radio interfaces (`IMtkRadio` HIDL V2.0/V3.0) are unavailable on the Unisoc platform.
+- IMS configuration reports `defaultSupportVolte = false`.
+- Carrier configuration is not fully loaded during IMS initialization.
+
+### Current Investigation
+
+The project is investigating how to preserve the existing Samsung/Unisoc RIL implementation while adapting or replacing incompatible MediaTek-specific IMS dependencies.
+
+The goal is to achieve compatibility with the device's native radio stack without introducing unnecessary vendor modifications.
+
+### Important Notes
+
+- RIL and IMS are separate but interdependent components.
+- Missing MediaTek-specific services do not necessarily mean the underlying modem or Samsung RIL is non-functional.
+- VoLTE functionality has not yet been confirmed.
+
+This area remains under investigation.
+
 ---
 
 # Repository Structure
