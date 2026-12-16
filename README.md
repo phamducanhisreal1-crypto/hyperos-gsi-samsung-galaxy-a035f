@@ -1,4 +1,4 @@
-
+s
 # HyperOS GSI for Samsung Galaxy A03
 
 ![Device](https://img.shields.io/badge/device-Samsung%20Galaxy%20A03-blue)
@@ -104,8 +104,10 @@ preserve baseline
 
 # Milestone History
 
-## T1.15 — Added W111 setting to fix somthing i guess
+## T1.15 — Added W111 setting,RIL ims and VoLTE problem was found
 Stable W111 setting from treblesetting source
+RIL,ims problem still in investigation
+
 
 ## Experimental
 
@@ -121,13 +123,13 @@ Stable W111 setting from treblesetting source
 * Production OTA compatibility
 * Official Samsung / Xiaomi certification
 
-  ## RIL & IMS Compatibility
+## RIL & IMS Compatibility
 
 One of the major remaining compatibility challenges is the mismatch between HyperOS telephony components and the Samsung/Unisoc radio stack.
 
 ### Observed Issues
 
-Logs from November 23 show several issues:
+Logs  show several issues:
 
 - Samsung RIL Daemon v5.0 is detected.
 - Android Telephony encounters `RadioConfigProxy` service lookup failures.
@@ -149,6 +151,7 @@ The goal is to achieve compatibility with the device's native radio stack withou
 - VoLTE functionality has not yet been confirmed.
 
 This area remains under investigation.
+Please commit that you have VoLTE problem
 
 ---
 
