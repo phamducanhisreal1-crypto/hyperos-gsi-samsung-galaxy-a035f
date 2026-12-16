@@ -6,8 +6,8 @@
 ![Platform](https://img.shields.io/badge/platform-Unisoc%20T606-purple)
 ![Android](https://img.shields.io/badge/Android-14-green)
 ![HyperOS](https://img.shields.io/badge/HyperOS-1.x-orange)
-![Status](https://img.shields.io/badge/status-unofficial-red)
-![Original Project](https://img.shields.io/badge/project-stopped-red)
+![Status](https://img.shields.io/badge/status-stable?-green)
+![Original Project](https://img.shields.io/badge/Original-Project-stopped-red)
 
 
 A long-running compatibility, reverse-engineering and porting project focused on
