@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Unisoc%20T606-purple)
 ![Android](https://img.shields.io/badge/Android-14-green)
 ![HyperOS](https://img.shields.io/badge/HyperOS-1.x-orange)
-![Status](https://img.shields.io/badge/status-experimental-red)
+![Status](https://img.shields.io/badge/status-unofficial-red)
 
 Stopped bcz my phone is broken hehe
 
