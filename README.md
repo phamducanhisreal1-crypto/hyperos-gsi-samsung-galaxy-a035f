@@ -7,7 +7,7 @@
 ![Android](https://img.shields.io/badge/Android-14-green)
 ![HyperOS](https://img.shields.io/badge/HyperOS-1.x-orange)
 ![Status](https://img.shields.io/badge/status-unofficial-yellow)
-![Original Project](https://img.shields.io/badge/originalproject-stopped-red)
+![Original Project](https://img.shields.io/badge/original project-stopped-red)
 
 
 A long-running compatibility, reverse-engineering and porting project focused on
