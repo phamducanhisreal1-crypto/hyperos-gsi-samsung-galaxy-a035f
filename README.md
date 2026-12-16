@@ -10,6 +10,7 @@
 ![Original Project](https://img.shields.io/badge/Project_status-stopped-red)
 
 
+
 A long-running compatibility, reverse-engineering and porting project focused on
 running **Xiaomi HyperOS 1 (Android 14)** on the **Samsung Galaxy A03
 (SM-A035F / UMS9230)**.
