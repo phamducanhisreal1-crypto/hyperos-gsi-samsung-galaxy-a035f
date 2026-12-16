@@ -104,7 +104,7 @@ preserve baseline
 
 # Milestone History
 
-## T1.15 — Added W111 setting,RIL ims and VoLTE problem was found
+## T1.15 — Added W111 setting
 Stable W111 setting from treblesetting source
 RIL,ims problem still in investigation
 
@@ -151,7 +151,6 @@ The goal is to achieve compatibility with the device's native radio stack withou
 - VoLTE functionality has not yet been confirmed.
 
 This area remains under investigation.
-Please commit that you have VoLTE problem
 
 ---
 
