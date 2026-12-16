@@ -20,7 +20,7 @@ userspace compatibility effort involving framework patching, vendor/HAL
 compatibility, Binder/service shims, camera integration, Xiaomi Account
 compatibility and the MIUI Theme system.
 
-> **This is an experimental port.**
+> **This is a unoffcial build.**
 > It is not an official Xiaomi or Samsung build.
 
 ---
