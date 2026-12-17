@@ -691,8 +691,6 @@ The Galaxy A03 port combines MediaTek-based HyperOS telephony and IMS components
 
 Basic RIL functionality has been achieved.
 
-Conventional voice calls over 2G/3G are working.
-
 MediaTek IMS components can communicate with the radio stack to a limited extent.
 
 W111 Settings integration has been completed.
@@ -731,7 +729,7 @@ The logs also indicate inconsistencies between reported network information and 
 
 Observed issues include:
 
-The radio reports the operator code 45205 (Vietnamobile).
+The radio reports the operator code 45205 (Vietnamobile,my phone region is XXV).
 
 UiccController reports phoneId=0, state=ABSENT.
 
