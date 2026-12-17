@@ -1,5 +1,5 @@
-s
-# HyperOS GSI for Samsung Galaxy A03
+Hi! Welcome to 
+# HyperOS GSI for Samsung Galaxy A03 (unofficial)
 
 ![Device](https://img.shields.io/badge/device-Samsung%20Galaxy%20A03-blue)
 ![Model](https://img.shields.io/badge/model-SM--A035F-blue)
