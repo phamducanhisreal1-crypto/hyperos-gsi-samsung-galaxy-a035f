@@ -31,7 +31,7 @@ compatibility and the MIUI Theme system.
 |---|---|
 | Device | Samsung Galaxy A03 |
 | Model | SM-A035F |
-| SoC | Unisoc UMS9230 / T606 |
+| SoC | Unisoc UMS9230 / T606 / T7200 |
 | Vendor base | Samsung Android 11 |
 | Kernel | Linux 4.14.x |
 | Target | HyperOS 1 / Android 14 |
@@ -104,8 +104,8 @@ preserve baseline
 
 # Milestone History
 
-## T1.15 — Added W111 setting
-Stable W111 setting from treblesetting source
+## T1.15 — Added W111 setting. Found an unwanted problem
+Stable W111 setting from treblesetting source.
 RIL,ims problem still in investigation
 
 
