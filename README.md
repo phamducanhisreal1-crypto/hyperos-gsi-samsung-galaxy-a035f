@@ -684,6 +684,165 @@ The project is investigating how to preserve the existing Samsung/Unisoc RIL imp
 
 The goal is to achieve compatibility with the device's native radio stack without introducing unnecessary vendor modifications.
 
+### Investigation status
+The Galaxy A03 port combines MediaTek-based HyperOS telephony and IMS components with the original Samsung/Unisoc radio stack.
+
+1. Confirmed Progress
+
+Basic RIL functionality has been achieved.
+
+Conventional voice calls over 2G/3G are working.
+
+MediaTek IMS components can communicate with the radio stack to a limited extent.
+
+W111 Settings integration has been completed.
+
+2. Detailed Investigation Findings
+
+The following findings are based on the T1.15 radio logs and observed system behavior.
+
+2.1. MediaTek IMS and Samsung/Unisoc RIL Incompatibility
+
+Several log messages indicate that MediaTek IMS components expect proprietary MediaTek radio interfaces that are not available in the Samsung/Unisoc environment.
+
+Observed issues include:
+
+com.mediatek.ims, particularly IMS_RILA and MwiRIL, repeatedly attempts to access MediaTek-specific interfaces such as IMtkRadioExIms and IMtkRadioExCapProxy.
+
+Repeated java.util.NoSuchElementException errors occur during service lookup.
+
+The telephony framework reports:
+
+Constructor: mPhone.mCi is not instanceof MTKRIL!
+
+The device uses Samsung RIL v5.0 through /vendor/lib64/libsec-ril.so, rather than a MediaTek RIL implementation.
+
+IMS_RILA repeatedly attempts to reconnect to unavailable or disconnected MediaTek radio services, resulting in IMS connection timeouts.
+
+Analysis:
+
+The MediaTek IMS implementation expects a MediaTek-specific RIL interface and associated services. The Samsung/Unisoc radio implementation does not provide the complete set of interfaces expected by the HyperOS IMS components.
+
+This creates a framework-to-vendor compatibility problem rather than simply an application-level failure.
+
+2.2. SIM State and CarrierConfig Problems
+
+The logs also indicate inconsistencies between reported network information and the SIM state maintained by the telephony framework.
+
+Observed issues include:
+
+The radio reports the operator code 45205 (Vietnamobile).
+
+UiccController reports phoneId=0, state=ABSENT.
+
+getImei returns REQUEST_NOT_SUPPORTED.
+
+Subscription-related operations encounter subId=-1.
+
+CarrierConfigLoader reports that CarrierConfig is unavailable or null.
+
+MediaTek IMS reports:
+
+isCarrierConfigSupport: false
+
+defaultSupportVolte: false
+
+Analysis:
+
+The framework appears unable to establish a valid subscription and load the corresponding carrier configuration in the observed log session.
+
+This may prevent MediaTek IMS from enabling or initializing the expected VoLTE functionality.
+
+The reported operator code alone does not prove that SIM identification and subscription registration have completed successfully.
+
+2.3. Samsung Auxiliary Radio Services and RadioConfig Compatibility
+
+Several messages suggest incomplete integration with Samsung-specific radio services.
+
+Observed issues include:
+
+mSehChannelCallback == null [imsd]
+
+Can't read ePDG state
+
+Radio Hal Version is UNKNOWN!
+
+The framework attempts to access IRadioConfig functionality associated with version 1.3.
+
+The available Samsung radio implementation was identified as exposing IRadio 1.5 and IRadioConfig 1.2 in the investigated environment.
+
+Analysis:
+
+The Samsung radio stack relies on additional vendor-specific communication mechanisms that are not necessarily available to the MediaTek-based HyperOS framework.
+
+The missing callback and ePDG state messages indicate incomplete communication with auxiliary Samsung services.
+
+The RadioConfig version difference may also contribute to compatibility issues, although the exact impact requires further investigation of service registration, interface lookup, and fallback behavior.
+
+3. Alternative IMS Implementations Investigated
+
+Several alternative approaches have been considered but are not currently viable.
+
+Approach
+
+Main obstacle
+
+Keep MediaTek IMS
+
+Missing MediaTek-specific services and RIL interface incompatibilities
+
+Replace with AOSP IMS
+
+Missing Unisoc/Samsung-specific radio extensions and vendor dependencies
+
+Port Redmi A5 IMS
+
+Missing framework classes, libraries, services, and an appropriate execution environment
+
+Porting an IMS implementation from another platform requires more than making its APK launch successfully.
+
+It must also understand the telephony framework's requests, translate them into supported radio operations, and return the expected responses and callbacks.
+
+Even successful RIL communication does not guarantee compatibility with the framework or successful VoLTE operation.
+
+4. Current Limitations
+
+Basic radio functionality is available.
+
+Conventional 2G/3G voice calls are working.
+
+MediaTek IMS components have demonstrated limited communication with the radio stack.
+
+IMS integration remains incomplete.
+
+Successful IMS registration over LTE has not been established.
+
+VoLTE is currently unsupported.
+
+5. Investigation Conclusion
+
+The current RIL/IMS problem involves multiple compatibility layers:
+
+HyperOS MediaTek telephony framework.
+
+MediaTek IMS implementation and proprietary radio interfaces.
+
+Samsung RIL v5.0 and Unisoc radio implementation.
+
+Samsung-specific auxiliary services and vendor libraries.
+
+SIM subscription and CarrierConfig integration.
+
+IMS request, response, and callback compatibility.
+
+Replacing the IMS application alone does not resolve these underlying dependencies.
+
+Further development would require deeper investigation of the framework-to-vendor interfaces, missing services, radio protocol compatibility, and the complete IMS registration path.
+
+No confirmed VoLTE solution is currently available. There is no guarantee that these issues can be resolved with the currently available components and documentation.
+
+Note: These findings describe the investigated T1.15 environment. They should not automatically be treated as verified behavior in every project release.
+
 ### Important Notes
 
 - RIL and IMS are separate but interdependent components.
