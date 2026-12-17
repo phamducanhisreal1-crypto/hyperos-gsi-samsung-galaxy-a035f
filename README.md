@@ -186,7 +186,7 @@ This project builds on work from:
 * Xiaomi HyperOS / MIUI components
 * Android community reverse-engineering tools
 * GSI / Treble community
-* W111user
+* w111user(github)
 * the developers and maintainers whose device trees, kernels and tools made
   cross-device experimentation possible
 
