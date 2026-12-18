@@ -121,7 +121,7 @@ The affected libandroid_runtime.so logic was patched so valid framework resource
 After these fixes, HyperOS 1 was able to reach the graphical environment.
 
 ## T1.6 — Camera Compatibility
-The LineageOS Camera application was used as a neutral test client.
+The Pixel Camera mod application was used as a neutral test client.
 
 The camera initially required approximately 30 seconds to initialize.
 
