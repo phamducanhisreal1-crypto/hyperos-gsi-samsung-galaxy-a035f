@@ -7,7 +7,7 @@ Hi! Welcome to
 ![Android](https://img.shields.io/badge/Android-14-green)
 ![HyperOS](https://img.shields.io/badge/HyperOS-1.x-orange)
 ![Status](https://img.shields.io/badge/status-unofficial-yellow)
-![Original Project](https://img.shields.io/badge/Project_status-stopped-red)
+![Original Project](https://img.shields.io/badge/Original_Project_status-stopped-red)
 
 
 
