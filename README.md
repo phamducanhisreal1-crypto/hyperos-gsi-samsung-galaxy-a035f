@@ -837,7 +837,9 @@ Replacing the IMS application alone does not resolve these underlying dependenci
 
 Further development would require deeper investigation of the framework-to-vendor interfaces, missing services, radio protocol compatibility, and the complete IMS registration path.
 
-No confirmed VoLTE solution is currently available. There is no guarantee that these issues can be resolved with the currently available components and documentation.
+However, this is only my assessment of the current situation, based on the problems and limitations discovered so far. It is not a final conclusion that VoLTE can never be made to work on this device or this port.
+
+Future research, new technical information, contributions from other developers, or a better understanding of the Samsung/Unisoc radio stack may change this assessment.
 
 Note: These findings describe the investigated T1.15 environment. They should not automatically be treated as verified behavior in every project release.
 
