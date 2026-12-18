@@ -103,7 +103,7 @@ preserve baseline
 ---
 
 # Milestone History
-T1.5 — Initial HyperOS 1 Boot Compatibility
+## T1.5 — Initial HyperOS 1 Boot Compatibility
 The first usable HyperOS 1 baseline required several isolated framework fixes.
 
 MiuiLightsService
@@ -120,7 +120,7 @@ The affected libandroid_runtime.so logic was patched so valid framework resource
 
 After these fixes, HyperOS 1 was able to reach the graphical environment.
 
-T1.6 — Camera Compatibility
+## T1.6 — Camera Compatibility
 The LineageOS Camera application was used as a neutral test client.
 
 The camera initially required approximately 30 seconds to initialize.
@@ -152,7 +152,7 @@ Before: ~29–30 s
 After:  ~0.5 s
 The camera HAL itself remained untouched.
 
-T1.7 — Xiaomi Account Compatibility
+## T1.7 — Xiaomi Account Compatibility
 Mi Account login initially stalled during authentication.
 
 The root cause was another Xiaomi-specific hardware dependency:
@@ -177,7 +177,7 @@ Google sign-in bridge
 FindDevice Android 14 receiver compatibility
 The objective was to preserve the normal Xiaomi authentication flow instead of faking successful authentication.
 
-T1.8 — ThemeManager Stability
+## T1.8 — ThemeManager Stability
 The Themes / Wallpaper & Personalization UI initially crashed because of incompatible assumptions in the ThemeManager activity stack.
 
 Null-safe compatibility changes were introduced in the relevant ThemeManager Smali classes.
@@ -224,7 +224,7 @@ The custom theme used during development was successfully unpacked and its asset
 
 The project also investigated Xiaomi's local theme rights / validation layer, which checks theme asset hashes against the installed rights database.
 
-T1.10 / Theme Forensics
+## T1.10 / Theme Forensics
 The theme stack was reverse engineered down to:
 
 ThemeManager APK
@@ -240,7 +240,7 @@ theme validation tasks
 This work allows local themes to be treated as a normal compatibility problem instead of depending entirely on Xiaomi's online Theme Store.
 
 But why I still upload and recommended T1.11 before T1.12->later release? Cuz the theme patching (T1.8-T1.10) have a bug that cannot open theme (and Wallpaper & Personalization) apps through setting and else. T1.11 fixed it correctly.
-T1.12 — Generic AOSP RIL Compatibility
+## T1.12 — Generic AOSP RIL Compatibility
 T1.12 was the first successful attempt to make HyperOS use the standard Android radio stack provided by the Samsung/Unisoc platform instead of the missing MediaTek-specific radio services.
 
 Original failure
@@ -282,7 +282,7 @@ Disabling the whole component-factory injection introduced a second problem: Hyp
 
 This became the basis for T1.13.
 
-T1.13 — Hybrid MTK Components + Generic AOSP RIL
+## T1.13 — Hybrid MTK Components + Generic AOSP RIL
 T1.13 refined T1.12 instead of replacing the whole telephony architecture.
 
 Problem
@@ -333,7 +333,7 @@ LTE registration
 generic AOSP RIL operation
 This became the hybrid telephony architecture used for the next milestone.
 
-T1.14 — SIM Power-State Compatibility / Voice Call Fix
+## T1.14 — SIM Power-State Compatibility / Voice Call Fix
 After T1.13, the telephony framework and Mobile Networks UI were stable, but normal outgoing calls still failed.
 
 The Dialer displayed:
@@ -400,7 +400,7 @@ HyperOS MTK framework components
 Generic AOSP RIL
             +
 Samsung / Unisoc radio HAL
-T1.14.1 — Xiaomi Account Full Integration
+## T1.14.1 — Xiaomi Account Full Integration
 T1.14.1 is the Xiaomi Account integration release built directly on the verified T1.14 telephony baseline.
 
 The release keeps the T1.14 hybrid telephony architecture intact while adding the cumulative Xiaomi Account compatibility fixes and the scoped AccountManager trust hook required for HyperOS Settings integration.
