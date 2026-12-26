@@ -103,6 +103,7 @@ preserve baseline
 ---
 
 # Milestone History
+# This rom base on MythicGSI HyperOS 1 Android 14 Redmi K70E
 ## T1.5 — Initial HyperOS 1 Boot Compatibility
 The first usable HyperOS 1 baseline required several isolated framework fixes.
 
