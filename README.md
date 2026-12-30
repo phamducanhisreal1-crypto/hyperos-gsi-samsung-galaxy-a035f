@@ -1,5 +1,6 @@
 Hi! Welcome to 
 # HyperOS GSI for Samsung Galaxy A03 (unofficial)
+**The A03 almost 5 year old,anyways,Happy New Year 2027**
 
 ![Device](https://img.shields.io/badge/device-Samsung%20Galaxy%20A03-blue)
 ![Model](https://img.shields.io/badge/model-SM--A035F-blue)
@@ -22,7 +23,6 @@ compatibility and the MIUI Theme system.
 
 > **This is a unoffcial build.**
 > It is not an official Xiaomi or Samsung build.
-**The A03 almost 5 year old,anyways,Happy New Year 2027**
 
 ---
 
