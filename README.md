@@ -22,6 +22,7 @@ compatibility and the MIUI Theme system.
 
 > **This is a unoffcial build.**
 > It is not an official Xiaomi or Samsung build.
+**The A03 almost 5 year old,anyways,Happy New Year 2027**
 
 ---
 
